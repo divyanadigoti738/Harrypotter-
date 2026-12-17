@@ -1,0 +1,61 @@
+
+int R1=2, Y1=3, G1=4;
+int R2=5, Y2=6, G2=7;
+int R3=8, Y3=9, G3=10;
+int R4=11, Y4=12, G4=13;
+
+void setup()
+{
+  pinMode(R1,OUTPUT);
+  pinMode(Y1,OUTPUT);
+  pinMode(G1,OUTPUT);
+
+  pinMode(R2,OUTPUT);
+  pinMode(Y2,OUTPUT);
+  pinMode(G2,OUTPUT);
+
+  pinMode(R3,OUTPUT);
+  pinMode(Y3,OUTPUT);
+  pinMode(G3,OUTPUT);
+
+  pinMode(R4,OUTPUT);
+  pinMode(Y4,OUTPUT);
+  pinMode(G4,OUTPUT);
+}
+
+void loop()
+{
+  // Road 1 Green
+  digitalWrite(G1,HIGH);
+  digitalWrite(R2,HIGH);
+  digitalWrite(R3,HIGH);
+  digitalWrite(R4,HIGH);
+  delay(3000);
+
+  digitalWrite(G1,LOW);
+  digitalWrite(R2,LOW);
+
+  // Road 2 Green
+  digitalWrite(G2,HIGH);
+  digitalWrite(R1,HIGH);
+  delay(3000);
+
+  digitalWrite(G2,LOW);
+  digitalWrite(R3,LOW);
+
+  // Road 3 Green
+  digitalWrite(G3,HIGH);
+  digitalWrite(R2,HIGH);
+  delay(3000);
+
+  digitalWrite(G3,LOW);
+  digitalWrite(R4,LOW);
+
+  // Road 4 Green
+  digitalWrite(G4,HIGH);
+  digitalWrite(R3,HIGH);
+  delay(3000);
+
+  digitalWrite(G4,LOW);
+  digitalWrite(R1,LOW);
+}
