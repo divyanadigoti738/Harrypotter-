@@ -1,0 +1,114 @@
+
+#define LED1 4
+#define LED2 5
+#define LED3 6
+
+// Function 1: All LEDs ON
+void allOn()
+{
+  digitalWrite(LED1, HIGH);
+  digitalWrite(LED2, HIGH);
+  digitalWrite(LED3, HIGH);
+}
+
+// Function 2: All LEDs OFF
+void allOff()
+{
+  digitalWrite(LED1, LOW);
+  digitalWrite(LED2, LOW);
+  digitalWrite(LED3, LOW);
+}
+
+// Function 3: LEDs blink together
+void blinkTogether()
+{
+  digitalWrite(LED1, HIGH);
+  digitalWrite(LED2, HIGH);
+  digitalWrite(LED3, HIGH);
+  delay(500);
+
+  allOff();
+  delay(500);
+}
+
+// Function 4: LEDs OFF one by one
+void offOneByOne()
+{
+  digitalWrite(LED1, LOW);
+  delay(500);
+
+  digitalWrite(LED2, LOW);
+  delay(500);
+
+  digitalWrite(LED3, LOW);
+  delay(500);
+}
+
+// Function 5: LED 1 and 2 ON
+void firstTwoOn()
+{
+  digitalWrite(LED1, HIGH);
+  digitalWrite(LED2, HIGH);
+  digitalWrite(LED3, LOW);
+}
+
+// Function 6: LED 2 and 3 ON
+void lastTwoOn()
+{
+  digitalWrite(LED1, LOW);
+  digitalWrite(LED2, HIGH);
+  digitalWrite(LED3, HIGH);
+}
+
+// Function 7: Blink 3 times
+void blinkThreeTimes()
+{
+  for (int i = 0; i < 3; i++)
+  {
+    allOn();
+    delay(500);
+
+    allOff();
+    delay(500);
+  }
+}
+
+void setup()
+{
+  pinMode(LED1, OUTPUT);
+  pinMode(LED2, OUTPUT);
+  pinMode(LED3, OUTPUT);
+
+  allOff();
+
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  if (Serial.available())
+  {
+    char received = Serial.read();
+
+    if (received == '6')
+    {
+      blinkTogether();
+    }
+    else if (received == '7')
+    {
+      offOneByOne();
+    }
+    else if (received == '8')
+    {
+      firstTwoOn();
+    }
+    else if (received == '9')
+    {
+      lastTwoOn();
+    }
+    else if (received == '0')
+    {
+      blinkThreeTimes();
+    }
+  }
+}
