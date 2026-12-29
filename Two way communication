@@ -1,0 +1,131 @@
+
+#include <SoftwareSerial.h>
+
+SoftwareSerial BT(2, 3);
+
+int led1 = 8;
+int led2 = 9;
+int led3 = 10;
+
+void setup()
+{
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+  pinMode(led3, OUTPUT);
+
+  BT.begin(9600);
+  Serial.begin(9600);
+
+  BT.println("Bluetooth Connected");
+  BT.println("Send 6,7,8,9,0");
+}
+
+void allBlink()
+{
+  for(int i = 0; i < 3; i++)
+  {
+    digitalWrite(led1, HIGH);
+    digitalWrite(led2, HIGH);
+    digitalWrite(led3, HIGH);
+    delay(500);
+
+    digitalWrite(led1, LOW);
+    digitalWrite(led2, LOW);
+    digitalWrite(led3, LOW);
+    delay(500);
+  }
+  BT.println("All LEDs Blinked");
+}
+
+void offOneByOne()
+{
+  digitalWrite(led1, LOW);
+  delay(500);
+
+  digitalWrite(led2, LOW);
+  delay(500);
+
+  digitalWrite(led3, LOW);
+  delay(500);
+
+  BT.println("LEDs OFF One by One");
+}
+
+void ledOneTwoOn()
+{
+  digitalWrite(led1, HIGH);
+  digitalWrite(led2, HIGH);
+  digitalWrite(led3, LOW);
+
+  BT.println("LED 1 and 2 ON, LED 3 OFF");
+}
+
+void ledTwoThreeOn()
+{
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, HIGH);
+  digitalWrite(led3, HIGH);
+
+  BT.println("LED 1 OFF, LED 2 and 3 ON");
+}
+
+void blinkThreeTimes()
+{
+  for(int i = 0; i < 3; i++)
+  {
+    digitalWrite(led1, HIGH);
+    digitalWrite(led2, HIGH);
+    digitalWrite(led3, HIGH);
+    delay(500);
+
+    digitalWrite(led1, LOW);
+    digitalWrite(led2, LOW);
+    digitalWrite(led3, LOW);
+    delay(500);
+  }
+
+  BT.println("All LEDs Blinked 3 Times");
+}
+
+void loop()
+{
+  if(BT.available())
+  {
+    char data = BT.read();
+
+    Serial.print("Received: ");
+    Serial.println(data);
+
+    switch(data)
+    {
+      case '6':
+        allBlink();
+        break;
+
+      case '7':
+        offOneByOne();
+        break;
+
+      case '8':
+        ledOneTwoOn();
+        break;
+
+      case '9':
+        ledTwoThreeOn();
+        break;
+
+      case '0':
+        blinkThreeTimes();
+        break;
+
+      default:
+        BT.println("Invalid Command");
+        break;
+    }
+  }
+
+  if(Serial.available())
+  {
+    BT.write(Serial.read());
+  }
+}
